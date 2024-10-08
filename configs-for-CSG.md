@@ -18,21 +18,25 @@ interface GigabitEthernet0/0/1
  ip address 10.1.1.1 255.255.255.0 
  mpls
  mpls ldp
+
 #
+
 interface GigabitEthernet0/0/2
+
 #
-interface NULL0
-#
+
 interface LoopBack1
  ip address 1.1.1.1 255.255.255.255 
  isis enable 1
 #
+
 bgp 100
  peer 1.1.1.1 as-number 100 
  peer 2.2.2.2 as-number 100 
  peer 2.2.2.2 connect-interface LoopBack1
  peer 3.3.3.3 as-number 100 
  #
+
  ipv4-family unicast
   undo synchronization
   network 1.1.1.1 255.255.255.255 
@@ -50,10 +54,12 @@ bgp 100
   peer 3.3.3.3 next-hop-local 
   peer 3.3.3.3 label-route-capability
 #
+
 ospf 1 
  area 0.0.0.0 
   network 1.1.1.1 0.0.0.0 
   network 10.1.1.0 0.0.0.255 
 #
+
 route-policy policy! permit node 1 
  apply mpls-label
